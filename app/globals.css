@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: oklch(97.2% .038 90);
+  --foreground: oklch(18% .04 55);
+  --card: oklch(98.5% .028 92);
+  --card-foreground: oklch(18% .04 55);
+  --popover: oklch(98.5% .028 92);
+  --popover-foreground: oklch(18% .04 55);
+  --primary: oklch(62% .135 65);
+  --primary-foreground: oklch(98.5% .028 92);
+  --herb: oklch(46% .07 135);
+  --herb-foreground: oklch(98.5% .028 92);
+  --copper: oklch(52% .13 45);
+  --cream: oklch(98.5% .028 92);
+  --secondary: oklch(92% .04 90);
+  --secondary-foreground: oklch(25% .05 55);
+  --muted: oklch(93% .03 90);
+  --muted-foreground: oklch(45% .04 60);
+  --accent: oklch(52% .13 45);
+  --accent-foreground: oklch(98.5% .028 92);
+  --destructive: oklch(55% .2 27);
+  --destructive-foreground: oklch(98.5% .028 92);
+  --border: oklch(85% .04 75);
+  --input: oklch(88% .03 80);
+  --ring: oklch(62% .135 65);
+  --radius: 0.75rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: oklch(18% .04 55);
+    --foreground: oklch(97.2% .038 90);
+  }
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-hind), system-ui, sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+/* Brand helpers */
+.brand-text { color: var(--primary); }
+.brand-bg { background-color: var(--primary); }
+.brand-btn { background-image: linear-gradient(90deg, var(--primary), var(--copper)); }
+.brand-btn:hover { filter: brightness(0.95); }
+
+main h1, main h2, main h3, main h4, main h5, .heading-color { color: var(--foreground); }
+
+/* Use Yatra One for headings */
+.heading-font { font-family: var(--font-yatra-one), var(--font-tiro-tamil), serif; }
+
+/* Typography scale and spacing */
+html { font-size: 16px; scroll-behavior: smooth; }
+body { line-height: 1.7; }
+
+h1 { font-family: var(--font-yatra-one), serif; font-size: 2.25rem; line-height: 1.15; margin-bottom: 0.75rem; }
+h2 { font-family: var(--font-yatra-one), serif; font-size: 1.75rem; line-height: 1.2; margin-bottom: 0.6rem; }
+h3 { font-family: var(--font-yatra-one), serif; font-size: 1.25rem; line-height: 1.25; margin-bottom: 0.5rem; }
+h4 { font-family: var(--font-yatra-one), serif; font-size: 1.125rem; }
+
+.lead { font-size: 1.125rem; color: var(--muted-foreground); }
+
+.container-max { max-width: 78rem; margin-left: auto; margin-right: auto; padding-left: 1rem; padding-right: 1rem; }
+
+/* Smooth link transitions */
+a { transition: color .15s ease, background-color .15s ease; }
+
+/* Buttons */
+.btn-primary {
+  @apply inline-flex items-center justify-center px-5 py-3 rounded-full text-[var(--primary-foreground)] font-semibold shadow-lg;
+  background: linear-gradient(90deg, var(--primary) 0%, var(--copper) 100%);
+  transition: transform 160ms ease, box-shadow 160ms ease, opacity 160ms ease;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 18px 32px var(--primary); opacity: 0.98; }
+
+.btn-ghost {
+  @apply inline-flex items-center justify-center px-5 py-3 rounded-full border border-[var(--primary)] bg-[var(--background)] text-[var(--foreground)] font-semibold shadow-sm;
+  transition: transform 160ms ease, background-color 160ms ease, border-color 160ms ease;
+}
+.btn-ghost:hover { background-color: var(--secondary); border-color: var(--primary); transform: translateY(-1px); }
+
+/* Cards */
+.card { @apply bg-white rounded-[28px] shadow-[0_20px_60px_rgba(15,55,21,0.08)] overflow-hidden transform transition duration-300 hover:-translate-y-2; }
+.card-media { @apply h-44 w-full object-contain bg-[rgba(236,242,236,0.95)] p-6 flex items-center justify-center; }
+.card-body { @apply p-6; }
+
+/* Hero */
+.hero-illustration { filter: drop-shadow(0 26px 48px rgba(var(--brand),0.12)); border-radius: 12px; }
+
+/* Hero pattern background */
+.hero-pattern {
+  background: var(--background);
+  background-image: radial-gradient(circle at top right, var(--herb) 20%, transparent 40%),
+    radial-gradient(circle at bottom left, var(--copper) 20%, transparent 40%);
+  opacity: 0.9;
+}
+
+/* Testimonials */
+.testimonial { @apply bg-white rounded-xl p-6 shadow-md; }
+
+/* subtle float animation */
+@keyframes floaty { 0% { transform: translateY(0px);} 50% { transform: translateY(-6px);} 100% { transform: translateY(0px);} }
+.floaty { animation: floaty 6s ease-in-out infinite; }
+
+/* Pulse for CTA */
+@keyframes pulse-soft { 0% { box-shadow: 0 0 0 0 var(--primary); } 70% { box-shadow: 0 0 0 18px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+.cta-pulse { animation: pulse-soft 2.6s infinite; }
+
+/* Responsive helpers */
+@media (min-width: 768px) {
+  .md-grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+}
+}
